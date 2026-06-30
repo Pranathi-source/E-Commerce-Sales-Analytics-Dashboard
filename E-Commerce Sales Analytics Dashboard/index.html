@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Sales Analytics Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-brand">📊 SalesAnalytics</div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  <nav class="navbar-links" id="navLinks">
+    <a href="#overview">Overview</a>
+    <a href="#charts">Charts</a>
+    <a href="#table">Orders</a>
+  </nav>
+</header>
+
+<main>
+  <section id="overview" class="container">
+    <h1>E-Commerce Sales Analytics Dashboard</h1>
+    <p class="subtitle">Insights into sales transactions, customer behavior, and product performance</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Revenue</span>
+        <span class="kpi-value" id="kpiRevenue">₹0</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Orders</span>
+        <span class="kpi-value" id="kpiOrders">0</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Avg Order Value</span>
+        <span class="kpi-value" id="kpiAOV">₹0</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Unique Customers</span>
+        <span class="kpi-value" id="kpiCustomers">0</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="charts" class="container">
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h2>Monthly Revenue Trend</h2>
+        <canvas id="revenueTrendChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h2>Revenue by Category</h2>
+        <canvas id="categoryChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h2>Top 5 Products</h2>
+        <canvas id="topProductsChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h2>Sales by Region</h2>
+        <canvas id="regionChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section id="table" class="container">
+    <h2>Order Details</h2>
+    <div class="table-controls">
+      <input type="text" id="searchInput" placeholder="Search customer or product...">
+      <select id="categoryFilter">
+        <option value="all">All Categories</option>
+      </select>
+    </div>
+    <div class="table-wrapper">
+      <table id="ordersTable">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Customer</th>
+            <th>Category</th>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Region</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 E-Commerce Sales Analytics Dashboard. Built with HTML, CSS &amp; JavaScript.</p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
